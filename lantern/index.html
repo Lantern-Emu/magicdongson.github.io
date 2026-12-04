@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lantern</title>
+<meta name="description" content="Lantern: an all-in-one home for your Pokémon games on Linux, Steam Deck and macOS, with a Poké Bank, Pokédex and Google Drive save sync.">
+<link rel="icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a product landing page, calm and glowing rather than loud
+   IDEA the deep sea at night: Lantern's anglerfish lure is the one light, and it lights your games
+   PICTURE a handheld drawn in CSS showing the real Lantern library, lit from above by a large cream lure
+   COLOUR abyss navy ground, periwinkle body, cream lure glow as the accent, pale blue for quiet text
+   TYPE Fredoka (rounded like the icon) + Figtree
+   LAYOUT laptop: nav, title across the top, handheld wide beneath; phone: title, handheld, buttons */
+:root{color-scheme:dark;--bg:#121829;--deep:#0b1020;--panel:#1c2540;--line:#2e3a5e;--ink:#eef1f8;--soft:#aeb9d6;--peri:#7088ba;--pale:#b3c4e4;--lure:#f3e0b5}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--lure)}
+h1,h2,h3{font-family:Fredoka,system-ui,sans-serif;font-weight:600;line-height:1.05;letter-spacing:-.02em;margin:0}
+h2{font-size:clamp(30px,4vw,44px)}
+h3{font-size:22px}
+p{margin:0}
+.band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:700;text-decoration:none;white-space:nowrap;transition:transform .15s,background .15s}
+.btn.main{background:var(--lure);color:#1a1f33}
+.btn.main:hover{background:#fff1cf;transform:translateY(-1px)}
+.btn.ghost{border:1.5px solid var(--line);color:var(--ink)}
+.btn.ghost:hover{border-color:var(--pale)}
+.btn:focus-visible{outline:3px solid var(--pale);outline-offset:3px}
+nav{display:flex;align-items:center;gap:20px;flex-wrap:wrap;max-width:1240px;margin:0 auto}
+nav .brand{display:flex;align-items:center;gap:12px;font-family:Fredoka;font-size:24px;font-weight:600;color:var(--ink);text-decoration:none;margin-right:auto}
+nav .brand img{width:40px;height:40px;border-radius:10px}
+nav a.l{color:var(--soft);text-decoration:none;font-weight:600}
+nav a.l:hover{color:var(--ink)}
+.hero{margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 22px);background:radial-gradient(ellipse 60% 55% at 50% 58%,#2b3760 0%,transparent 70%),linear-gradient(var(--deep),var(--bg) 70%)}
+.top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px 56px;align-items:end;max-width:1240px;margin:56px auto 0}
+.top h1{font-size:clamp(40px,6vw,68px)}
+.top .lede{color:var(--soft);font-size:19px;max-width:34em}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.stage{position:relative;max-width:1080px;margin:56px auto 0;padding-top:70px}
+.lure{position:absolute;left:50%;top:0;width:44px;height:44px;margin-left:-22px;border-radius:50%;background:var(--lure);box-shadow:0 0 40px 18px rgba(243,224,181,.45),0 0 160px 80px rgba(243,224,181,.12);z-index:2}
+.stalk{position:absolute;left:50%;top:22px;width:2px;height:56px;margin-left:-1px;background:var(--peri);z-index:1}
+.glow{position:absolute;inset:40px 8% auto;height:70%;background:radial-gradient(ellipse at 50% 0,rgba(243,224,181,.18),transparent 65%);pointer-events:none}
+.device{position:relative;display:grid;grid-template-columns:clamp(40px,9%,110px) minmax(0,1fr) clamp(40px,9%,110px);align-items:center;gap:clamp(8px,1.6vw,22px);padding:clamp(10px,1.8vw,22px);border-radius:clamp(22px,4vw,56px);background:linear-gradient(#283357,#1a2240);border:1px solid #3a4772;box-shadow:inset 0 2px 0 rgba(255,255,255,.08),0 30px 60px rgba(0,0,0,.45)}
+.device .screen{border-radius:clamp(6px,1vw,12px);overflow:hidden;background:#000;aspect-ratio:16/9;border:2px solid #0b0f1c}
+.device .screen img{display:block;width:100%;height:100%;object-fit:cover}
+.pad{display:grid;justify-items:center;gap:clamp(10px,2vw,26px)}
+.stick{width:clamp(28px,6vw,70px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 40% 35%,#3b4878,#161d36);border:2px solid #10162b}
+.dpad{position:relative;width:clamp(28px,6vw,70px);aspect-ratio:1}
+.dpad::before,.dpad::after{content:"";position:absolute;background:#10162b;border-radius:4px}
+.dpad::before{inset:33% 0}.dpad::after{inset:0 33%}
+.abxy{display:grid;grid-template-columns:repeat(3,1fr);width:clamp(28px,6vw,70px);aspect-ratio:1}
+.abxy i{border-radius:50%;background:#10162b;margin:8%}
+.abxy i:nth-child(odd){visibility:hidden}
+.abxy i:nth-child(2){background:var(--peri)}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;max-width:1240px;margin:44px auto 0;padding-bottom:8px}
+.facts div{border-top:1px solid var(--line);padding-top:12px}
+.facts b{display:block;font-family:Fredoka;font-size:30px;font-weight:600;color:var(--lure)}
+.facts span{color:var(--soft);font-size:15px}
+.feat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:clamp(24px,5vw,72px);align-items:center;max-width:1240px;margin:0 auto}
+.feat.flip{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
+.feat.flip .txt{order:2}
+.txt p{color:var(--soft);margin-top:14px}
+.txt ul{margin:18px 0 0;padding:0;list-style:none;display:grid;gap:10px}
+.txt li{padding-left:28px;position:relative}
+.txt li::before{content:"";position:absolute;left:4px;top:.55em;width:10px;height:10px;border-radius:50%;background:var(--lure);box-shadow:0 0 10px rgba(243,224,181,.6)}
+.shot{border-radius:14px;overflow:hidden;border:1px solid var(--line);box-shadow:0 24px 50px rgba(0,0,0,.4);background:#000}
+.shot img{display:block;width:100%;height:auto}
+.alt{background:var(--deep)}
+.sync{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:34px}
+.node{flex:0 1 200px;padding:18px;border-radius:18px;background:var(--panel);border:1px solid var(--line);text-align:center}
+.node b{display:block;font-family:Fredoka;font-size:20px}
+.node span{color:var(--soft);font-size:14px}
+.node.cloud{flex-basis:240px;background:linear-gradient(#2c3966,#222c50);border-color:var(--peri);box-shadow:0 0 50px rgba(112,136,186,.35)}
+.node svg{width:42px;height:42px;display:block;margin:0 auto 8px}
+.arrow{color:var(--lure);font-size:26px;font-weight:700}
+.plats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:30px}
+.plat{padding:24px;border-radius:18px;background:var(--panel);border:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
+.plat p{color:var(--soft);font-size:15px;flex:1}
+.plat .state{font-size:14px;font-weight:700;color:var(--lure)}
+.plat .state.wip{color:var(--pale)}
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:30px;padding:0;list-style:none}
+.steps li{counter-increment:s;padding-top:52px;position:relative;color:var(--soft);font-size:15px}
+.steps li b{display:block;color:var(--ink);font-size:17px;margin-bottom:4px}
+.steps li::before{content:counter(s);position:absolute;top:0;left:0;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--lure);color:#1a1f33;font-family:Fredoka;font-weight:600;font-size:19px}
+.games{overflow-x:auto;margin-top:26px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--lure);font-weight:700;white-space:nowrap}
+td{color:var(--soft)}
+.note{margin-top:22px;color:var(--soft);font-size:14px}
+.closing{text-align:center;background:radial-gradient(ellipse 50% 70% at 50% 100%,#2b3760,transparent 70%),var(--bg)}
+.closing h2{max-width:16em;margin:0 auto}
+.closing .cta{justify-content:center}
+footer{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;max-width:1240px;margin:0 auto;color:var(--soft);font-size:14px}
+footer .spacer{margin-left:auto}
+@media(max-width:900px){.top{grid-template-columns:minmax(0,1fr)}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:720px){.feat,.feat.flip{grid-template-columns:minmax(0,1fr)}.feat.flip .txt{order:0}.plats{grid-template-columns:minmax(0,1fr)}nav a.l{display:none}.arrow{transform:rotate(90deg)}.node{flex-basis:100%}}
+@media(max-width:480px){.device{grid-template-columns:minmax(0,1fr)}.pad{display:none}.steps{grid-template-columns:minmax(0,1fr)}.stage{padding-top:56px}}
+@media(prefers-reduced-motion:no-preference){.lure{animation:bob 4s ease-in-out infinite}}
+@keyframes bob{50%{transform:translateY(-6px)}}
+</style>
+</head>
+<body>
+
+<header class="band hero">
+  <nav>
+    <a class="brand" href="#top"><img src="icon.png" alt="">Lantern</a>
+    <a class="l" href="#features">Features</a>
+    <a class="l" href="#sync">Save sync</a>
+    <a class="l" href="#download">Download</a>
+    <a class="btn ghost" href="https://github.com/magicdongson/lantern">GitHub</a>
+  </nav>
+  <div class="top" id="top">
+    <h1>Every Pokémon game you own, in one place.</h1>
+    <div>
+      <p class="lede">Lantern plays your GBA, DS, 3DS and PC fan games with one set of controls, keeps every save safe, and moves your Pokémon between them. Built for a controller, at home on the Steam Deck.</p>
+      <div class="cta">
+        <a class="btn main" href="#download">Download Lantern</a>
+        <a class="btn ghost" href="#setup">How to set it up</a>
+      </div>
+    </div>
+  </div>
+  <div class="stage">
+    <div class="glow"></div>
+    <div class="stalk"></div>
+    <div class="lure" aria-hidden="true"></div>
+    <div class="device">
+      <div class="pad"><div class="stick"></div><div class="dpad"></div></div>
+      <div class="screen"><img src="lib.jpg" alt="Lantern's library: game covers on shelves with HeartGold selected"></div>
+      <div class="pad"><div class="abxy"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="stick"></div></div>
+    </div>
+  </div>
+  <div class="facts">
+    <div><b>4 systems</b><span>GBA, GB / GBC, DS and 3DS, plus Essentials fan games</span></div>
+    <div><b>1025</b><span>species in the Pokédex, coloured in as you catch them</span></div>
+    <div><b>FireRed → Ultra Sun</b><span>every wild Pokémon in the route guide, offline</span></div>
+    <div><b>3 platforms</b><span>Linux, Steam Deck and macOS</span></div>
+  </div>
+</header>
+
+<section class="band" id="features">
+  <div class="feat">
+    <div class="txt">
+      <h2>Play, without the setup</h2>
+      <p>Drop in a ROM, a patch or a fan-game folder. Lantern recognises it, patches hacks, decrypts 3DS games with your own console keys and tells you what's ready.</p>
+      <ul>
+        <li>Save states, soft reset, fast-forward up to 8×</li>
+        <li>Several saves per game, each with its own name</li>
+        <li>Shiny hunt with up to 9 copies of a game side by side</li>
+        <li>Nuzlocke tracking and a battle panel with matchups</li>
+      </ul>
+    </div>
+    <div class="shot"><img src="route.jpg" alt="Route guide for HeartGold showing Burned Tower encounters with levels and rates" loading="lazy"></div>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="feat flip">
+    <div class="txt">
+      <h2>A Poké Bank for every save</h2>
+      <p>Lantern reads the Pokémon in all your games at once. Search, filter by IVs, nature or shininess, rename, and copy or move them between games.</p>
+      <ul>
+        <li>Every save is backed up before it's read or written</li>
+        <li>Event gifts from PKHeX's Wonder Card database</li>
+        <li>Works with official games, ROM hacks and Essentials games</li>
+      </ul>
+    </div>
+    <div class="shot"><img src="bank.jpg" alt="Poké Bank listing 104 Pokémon across 9 games" loading="lazy"></div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="feat">
+    <div class="txt">
+      <h2>A Pokédex filled in by your games</h2>
+      <p>All 1025 species with stats, types, matchups, entries and moves read from your own games. Hacks that change Pokémon get a Pokédex of their own.</p>
+      <ul>
+        <li>See which of your saves holds each one</li>
+        <li>Move details as they were in that generation</li>
+        <li>Shiny and regional forms</li>
+      </ul>
+    </div>
+    <div class="shot"><img src="dex.jpg" alt="Pokédex grid with Charizard's details open" loading="lazy"></div>
+  </div>
+</section>
+
+<section class="band alt" id="sync">
+  <div class="wrap">
+    <h2>Pick up where you left off, on any device</h2>
+    <p class="note" style="font-size:17px;max-width:44em">Link a Google Drive account once with a code on your phone. Lantern keeps the newest copy of each save on every device and backs up the older one first. A new Google account just for Lantern saves is best.</p>
+    <div class="sync">
+      <div class="node"><svg viewBox="0 0 48 48" fill="none" stroke="#b3c4e4" stroke-width="3"><rect x="6" y="9" width="36" height="24" rx="3"/><path d="M18 40h12M24 33v7"/></svg><b>Your PC</b><span>Linux or Mac</span></div>
+      <div class="arrow">⇄</div>
+      <div class="node cloud"><svg viewBox="0 0 48 48" fill="none" stroke="#f3e0b5" stroke-width="3"><path d="M14 36h22a8 8 0 0 0 0-16 11 11 0 0 0-21-2 9 9 0 0 0-1 18z"/></svg><b>Lantern Saves</b><span>a folder on your Google Drive</span></div>
+      <div class="arrow">⇄</div>
+      <div class="node"><svg viewBox="0 0 48 48" fill="none" stroke="#b3c4e4" stroke-width="3"><rect x="4" y="14" width="40" height="20" rx="8"/><rect x="15" y="17" width="18" height="14" rx="2"/></svg><b>Steam Deck</b><span>works in Game Mode</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="download">
+  <div class="wrap">
+    <h2>Download</h2>
+    <div class="plats">
+      <div class="plat"><h3>Linux</h3><p>An AppImage with the emulator cores included. Runs on most distros.</p><span class="state">Ready</span><a class="btn main" href="https://github.com/magicdongson/lantern/releases/latest">Get the AppImage</a></div>
+      <div class="plat"><h3>Steam Deck</h3><p>The same AppImage, added to Steam as a non-Steam game. Pause with both stick clicks.</p><span class="state">Ready</span><a class="btn main" href="https://github.com/magicdongson/lantern/releases/latest">Get the AppImage</a></div>
+      <div class="plat"><h3>macOS</h3><p>A .dmg for Apple Silicon. First launch: right-click Lantern, then Open.</p><span class="state wip">New, still being tested</span><a class="btn main" href="https://github.com/magicdongson/lantern/releases/latest">Get the .dmg</a></div>
+    </div>
+    <p class="note">Windows is in progress. Lantern includes no games, BIOS files or console keys: use dumps of games and consoles you own.</p>
+  </div>
+</section>
+
+<section class="band alt" id="setup">
+  <div class="wrap">
+    <h2>Set up in four steps</h2>
+    <ol class="steps">
+      <li><b>Install</b>Run the AppImage, or open the .dmg. On a Deck, add it to Steam from Desktop Mode.</li>
+      <li><b>Add your games</b>Press Add Game, or put files in ~/Games/Lantern/ROMs.</li>
+      <li><b>Import console files</b>Settings → Import console files… for 3DS keys and the DS BIOS.</li>
+      <li><b>Link Drive (optional)</b>Game menu → Misc. → Sync saves, then enter the code on your phone.</li>
+    </ol>
+    <p class="note">The full guide, with every platform and a troubleshooting table, is in the <a href="https://github.com/magicdongson/lantern#setup-guide">README on GitHub</a>.</p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>Games</h2>
+    <div class="games">
+      <table>
+        <tr><th>Official</th><td>FireRed / LeafGreen, Ruby / Sapphire / Emerald, Diamond / Pearl / Platinum, HeartGold / SoulSilver, Black / White, Black 2 / White 2, X / Y, Omega Ruby / Alpha Sapphire, Sun / Moon, Ultra Sun / Ultra Moon</td></tr>
+        <tr><th>ROM hacks</th><td>Unbound, Lazarus, Heartfelt Gold, Blaze Black, Y Legacy and other GBA, DS and 3DS hacks</td></tr>
+        <tr><th>Fan games</th><td>Pokémon Essentials and other RPG Maker games, such as Unbreakable Ties and Rejuvenation</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="band closing">
+  <div class="wrap">
+    <h2>Light up your Pokémon collection.</h2>
+    <div class="cta">
+      <a class="btn main" href="#download">Download Lantern</a>
+      <a class="btn ghost" href="https://github.com/magicdongson/lantern">View on GitHub</a>
+    </div>
+  </div>
+</section>
+
+<footer class="band" style="padding-block:28px">
+  <span>Lantern · free and open source · Rust + SDL2 with libretro cores</span>
+  <a class="spacer" href="https://github.com/magicdongson/lantern/issues">Report a problem</a>
+  <a href="privacy/">Privacy policy</a>
+  <span>Not affiliated with Nintendo, Game Freak or The Pokémon Company.</span>
+</footer>
+
+</body>
+</html>
